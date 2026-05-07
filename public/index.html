@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playwright Training: Date Check</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            padding-top: 50px; 
+            background-color: #f0f2f5; 
+        }
+        .card { 
+            background: white; 
+            padding: 2.5rem; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            width: 450px; /* Increased width to fit all inputs */
+        }
+        h2 { margin: 0 0 20px 0; color: #1c1e21; font-size: 1.5rem; }
+        
+        .input-group { 
+            display: flex; 
+            gap: 15px; 
+            margin-bottom: 25px; 
+            align-items: flex-end;
+        }
+        
+        .field { display: flex; flex-direction: column; flex: 1; }
+        
+        /* Give the Year field slightly more space than Day/Month */
+        .field-year { flex: 1.5; }
+
+        label { 
+            font-size: 0.9rem; 
+            margin-bottom: 8px; 
+            color: #606770; 
+            font-weight: 500;
+        }
+        
+        input { 
+            padding: 12px; 
+            border: 1px solid #dddfe2; 
+            border-radius: 6px; 
+            text-align: center; 
+            font-size: 1.1rem; 
+            width: 100%;
+            box-sizing: border-box; /* Ensures padding doesn't add to width */
+        }
+        
+        input:focus { 
+            border-color: #1877f2; 
+            outline: none; 
+            box-shadow: 0 0 0 2px #e7f3ff;
+        }
+        
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            cursor: pointer; 
+            background: #4486e7; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            font-size: 1rem; 
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        
+        button:hover { background: #357abd; }
+
+        #result { 
+            margin-top: 20px;
+            font-weight: 600; 
+            text-align: center; 
+            padding: 12px; 
+            border-radius: 6px; 
+            display: none; 
+        }
+        .correct { background-color: #e7f3ff; color: #1877f2; display: block !important; }
+        .not-correct { background-color: #ffebe9; color: #f02849; display: block !important; }
+    </style>
+    </head>
+<body>
+
+<div class="card">
+    <h2>Date Check</h2>
+    <div class="input-group">
+        <div class="field">
+            <label for="day">Day</label>
+            <input type="text" id="day" maxlength="2" placeholder="DD" inputmode="numeric">
+        </div>
+        <div class="field">
+            <label for="month">Month</label>
+            <input type="text" id="month" maxlength="2" placeholder="MM" inputmode="numeric">
+        </div>
+        <div class="field">
+            <label for="year">Year</label>
+            <input type="text" id="year" maxlength="4" placeholder="YYYY" inputmode="numeric">
+        </div>
+    </div>
+    <button id="checkBtn" style="width: 100%; padding: 10px; cursor: pointer; background: #4a90e2; color: white; border: none; border-radius: 4px;">Check Date</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    const dayInput = document.getElementById('day');
+    const monthInput = document.getElementById('month');
+    const yearInput = document.getElementById('year');
+    const checkBtn = document.getElementById('checkBtn');
+    const resultDiv = document.getElementById('result');
+
+    // Rule: No letters or special characters allowed
+    [dayInput, monthInput, yearInput].forEach(input => {
+        input.addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        });
+    });
+
+    checkBtn.addEventListener('click', () => {
+        const d = parseInt(dayInput.value);
+        const m = parseInt(monthInput.value) - 1; // JS months are 0-11
+        const y = parseInt(yearInput.value);
+
+        // Basic format check (Day 2, Month 2, Year 4 digits)
+        const isFormatValid = 
+            dayInput.value.length === 2 && 
+            monthInput.value.length === 2 && 
+            yearInput.value.length === 4;
+
+        if (!isFormatValid) {
+            showResult(false);
+            return;
+        }
+
+        // Logic check: Is it a real calendar date?
+        const dateObj = new Date(y, m, d);
+        const isValidDate = 
+            dateObj.getFullYear() === y && 
+            dateObj.getMonth() === m && 
+            dateObj.getDate() === d;
+
+        showResult(isValidDate);
+    });
+
+    function showResult(isValid) {
+        resultDiv.textContent = isValid ? "correct" : "not correct";
+        resultDiv.className = isValid ? "correct" : "not-correct";
+    }
+</script>
+
+</body>
+</html>

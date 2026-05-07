@@ -1,0 +1,20 @@
+- generic [ref=e2]:
+  - heading "Date Check" [level=2] [ref=e3]
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: Day
+      - textbox "Day" [ref=e7]:
+        - /placeholder: DD
+        - text: "32"
+    - generic [ref=e8]:
+      - generic [ref=e9]: Month
+      - textbox "Month" [ref=e10]:
+        - /placeholder: MM
+        - text: "06"
+    - generic [ref=e11]:
+      - generic [ref=e12]: Year
+      - textbox "Year" [ref=e13]:
+        - /placeholder: YYYY
+        - text: "2025"
+  - button "Check Date" [active] [ref=e14] [cursor=pointer]
+  - generic [ref=e15]: not correct
